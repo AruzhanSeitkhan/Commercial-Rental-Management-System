@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-postgres-check-and-overlap-constraints
+      author: ayaulym
+      dbms: postgresql
+      changes:
+        - sql:
+            sql: |
+              CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+              ALTER TABLE premises
+                ADD CONSTRAINT chk_premises_area_positive CHECK (area_sqm > 0);
+
+              ALTER TABLE unavailable_periods
+                ADD CONSTRAINT chk_unavailable_dates CHECK (end_date >= start_date);
+
+              ALTER TABLE lease_agreements
+                ADD CONSTRAINT chk_agreements_dates CHECK (end_date >= start_date),
+                ADD CONSTRAINT chk_agreements_rent_positive CHECK (monthly_rent_kzt > 0);
+
+              ALTER TABLE lease_agreements
+                ADD CONSTRAINT no_overlapping_confirmed_leases
+                EXCLUDE USING gist (
+                  premise_id WITH =,
+                  daterange(start_date, end_date, '[]') WITH &&
+                )
+                WHERE (status = 'CONFIRMED');
+
+              ALTER TABLE rental_charges
+                ADD CONSTRAINT chk_charges_amount_positive CHECK (amount_kzt > 0);
+
+              ALTER TABLE payments
+                ADD CONSTRAINT chk_payments_amount_positive CHECK (amount_kzt > 0);
+
+              ALTER TABLE payment_allocations
+                ADD CONSTRAINT chk_allocations_amount_positive CHECK (allocated_amount_kzt > 0);

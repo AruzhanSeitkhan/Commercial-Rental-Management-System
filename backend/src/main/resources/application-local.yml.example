@@ -1,0 +1,11 @@
+# Copy this file to application-local.yml (git-ignored) and fill in your local PostgreSQL credentials.
+# Run Spring Boot with: -Dspring-boot.run.profiles=local (or Active profiles: local in IntelliJ)
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rental_db
+    username: postgres
+    password: YOUR_LOCAL_POSTGRES_PASSWORD
+
+app:
+  jwt:
+    secret: local-dev-secret-key-at-least-32-characters-long-2026
