@@ -7,19 +7,6 @@ Backend part of our diploma project. It is built with Java 21, Spring Boot, Post
 - Java 21
 - PostgreSQL
 
-## How to run
-
-1. Create an empty database in PostgreSQL called `rental_db`.
-2. Check database settings in `src/main/resources/application.yml`.
-   By default it uses user `postgres` and password `postgres`.
-   If your password is different, copy `application-local.yml.example` to `application-local.yml`, write your password there, and run with profile `local`.
-3. Open the `backend` folder in IntelliJ IDEA and run `DiplomaBackendApplication` (or run `.\mvnw.cmd spring-boot:run` in terminal).
-
-When the app starts, Liquibase creates all database tables automatically and loads demo users and sample data.
-
-The server runs on `http://localhost:8080`.
-Swagger UI for testing requests: `http://localhost:8080/swagger-ui.html`.
-
 ## Demo accounts
 
 Password for all demo accounts is `Password123!`.
